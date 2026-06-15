@@ -1,0 +1,72 @@
+# Redrob Hackathon — Submission Metadata
+# The fields here should match what you submit via the portal at upload time.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "team_top"  # Used in leaderboard and announcements
+
+primary_contact:
+  name: "Your Full Name"
+  email: "your_email@example.com"   # Used for all organizer communication
+  phone: "+91-XXXXXXXXXX"           # Used for top-50 / top-10 outreach
+
+team_members:
+  - name: "Your Full Name"
+    email: "your_email@example.com"
+    role: "ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/obulu/India_runs_data_and_ai_challenge"
+# Required. Must be reachable. Private repos OK if you can grant organizer
+# access at Stage 3.
+
+sandbox_link: "https://huggingface.co/spaces/obulu/redrob-ranker"
+# Required. A working hosted environment where the ranker can be run on a small
+# candidate sample.
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./team_top.csv"
+# The single command that produces submission.csv from candidates.jsonl.
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Windows PC"                  # Or: "MacBook Pro M2", "AWS EC2 c5.4xlarge", etc.
+  cpu_cores: 8                                  # Number of CPU cores used
+  ram_gb: 16                                    # Available RAM in GB
+  python_version: "3.11"                        # python --version
+  os: "Windows 11"                              # Operating System
+  uses_gpu_for_inference: false                 # Must be false
+  has_network_during_ranking: false             # Must be false — no API calls during ranking
+  pre_computation_required: false               # true if you pre-compute embeddings or train models offline
+  pre_computation_time_minutes: 0               # Approximate, if applicable
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Gemini"
+  - "Cursor"
+
+ai_usage_summary: |
+  Used Gemini for coding the candidate loader, filtering honeypots, and scoring heuristics.
+  Designed a dynamic multi-template reasoning generator to prevent repetitive strings and eliminate text hallucinations.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Heuristic ranker with structural honeypot filters. Disqualifies consulting-only profiles and keyword stuffers based on title analysis. Scores candidates based on experience range (ideal 6-8 years), retrieval-specific skills (vector DB, embeddings), and activity signals. Dynamic template reasoning ensures high vocabulary variance and factual alignment.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true        # I have read submission_spec.md in full
+  code_is_original_work: true       # My code is my team's original work
+  no_collusion: true                # I have not coordinated my submission with other teams
+  honeypot_check_done: true         # Set true as we explicitly check for honeypots
+  reproduction_tested: true         # I have tested that my reproduce_command runs end-to-end
